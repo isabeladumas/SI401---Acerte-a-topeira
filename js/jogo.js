@@ -1,13 +1,15 @@
 const DURACAO_NIVEL = 30;      // segundos
-const MINIMO_PASSAR = 80;        //% zumbis pra passar
+const MINIMO_INICIAL = 50;         // % minima de acerto no nivel 1
+const AUMENTO_MINIMO = 5;          // a % minima sobe isso a cada nivel
+const MINIMO_MAXIMO = 100;         // a % minima nunca passa disso
 const TEMPO_VISIVEL_INICIAL = 1500;      // ms que o zumbi fica visivel
-const REDUCAO_POR_NIVEL = 150;     // quanto ms diminui a cada nÃ­vel
+const REDUCAO_POR_NIVEL = 150;     // quanto ms diminui a cada nível
 const TEMPO_VISIVEL_MINIMO = 400;  // ms nunca fica abaixo disso
 const PAUSA_ENTRE_ZUMBIS = 400;  // ms entre um zumbi e o proximo
 const CHANCE_BOMBA = 0.3;          // 30% de bombas
 
-const ZUMBI = "\u{1F9DF}";       // emoji do zumbi (escrito como codigo para nao quebrar no salvamento)
-const BOMBA = "\u{1F4A3}";       // emoji do bomba (escrito como codigo para nao quebrar no salvamento)
+const ZUMBI = "\u{1F9DF}";       
+const BOMBA = "\u{1F4A3}";      
 
 const CHAVE_HISTORICO = "zumbee_historico"; // salvo em localStorage (Mudar quando com PHP)
 const CHAVE_USUARIO = "zumbee_usuario";
@@ -30,9 +32,9 @@ let colunasPartida = 0;
 let tempoRestante = DURACAO_NIVEL;
 let nivel = 1;
 
-let pontosTotal = 0;      // placar da partida (acertos - bombas)
-let pontosNivel = 0;      // placar do do nivel atual
-let mostradosNivel = 0;   // zumbis exibidos no nivel
+let pontosTotal = 0;      
+let pontosNivel = 0;      
+let resolvidosNivel = 0;  // zumbis ja resolvidos no nivel (acertados ou que fugiram)
 
 let buracoAtual = null;   // buraco com zumbi agora (null = nenhum)
 let tipoAtual = null;     // "zumbi" ou "bomba"
@@ -50,14 +52,22 @@ function atualizarPlacar() {
     numeros[1].innerHTML = nivel;
     numeros[2].innerHTML = pontosTotal;
     numeros[3].innerHTML = calcularPorcentagem() + "%";
-    numeros[4].innerHTML = MINIMO_PASSAR + "%";
+    numeros[4].innerHTML = minimoDoNivel() + "%";
+}
+
+function minimoDoNivel() {
+    const minimo = MINIMO_INICIAL + (nivel - 1) * AUMENTO_MINIMO;
+    if (minimo > MINIMO_MAXIMO) {
+        return MINIMO_MAXIMO;
+    }
+    return minimo;
 }
 
 function calcularPorcentagem() {
-    if (mostradosNivel == 0 || pontosNivel < 0) {
+    if (resolvidosNivel == 0 || pontosNivel < 0) {
         return 0;
     }
-    return Math.round(pontosNivel / mostradosNivel * 100);
+    return Math.round(pontosNivel / resolvidosNivel * 100);
 }
 
 function pararTimers() {
@@ -78,8 +88,6 @@ function mostrarZumbi() {
     } else {
         tipoAtual = "zumbi";
         buracoAtual.innerHTML = ZUMBI;
-        mostradosNivel++;
-        atualizarPlacar();
     }
     buracoAtual.style.fontSize = "2.5rem";
 
@@ -88,7 +96,7 @@ function mostrarZumbi() {
     if (tempoVisivel < TEMPO_VISIVEL_MINIMO) {
         tempoVisivel = TEMPO_VISIVEL_MINIMO;
     }
-    timerZumbi = setTimeout(esconderZumbi, tempoVisivel);
+    timerZumbi = setTimeout(zumbiFugiu, tempoVisivel);
 }
 
 function esconderZumbi() {
@@ -102,6 +110,15 @@ function esconderZumbi() {
     }
 }
 
+// Zumbi que sumiu sem ser clicado: conta como resolvido (nao acertado)
+function zumbiFugiu() {
+    if (tipoAtual == "zumbi") {
+        resolvidosNivel++;
+        atualizarPlacar();
+    }
+    esconderZumbi();
+}
+
 //Clique nos buracos
 tabuleiro.addEventListener("click", function (evento) {
     if (!jogando) {
@@ -113,6 +130,7 @@ tabuleiro.addEventListener("click", function (evento) {
         if (tipoAtual == "zumbi") {
             pontosNivel++;
             pontosTotal++;
+            resolvidosNivel++;
         } else {
             // clicou na bomba
             pontosNivel--;
@@ -126,10 +144,10 @@ tabuleiro.addEventListener("click", function (evento) {
 
 //Nivel
 function terminarNivel() {
-    if (calcularPorcentagem() >= MINIMO_PASSAR) {
+    if (calcularPorcentagem() >= minimoDoNivel()) {
         nivel++;
         pontosNivel = 0;
-        mostradosNivel = 0;
+        resolvidosNivel = 0;
         tempoRestante = DURACAO_NIVEL;
         atualizarPlacar();
     } else {
@@ -190,7 +208,7 @@ function iniciarJogo() {
     nivel = 1;
     pontosTotal = 0;
     pontosNivel = 0;
-    mostradosNivel = 0;
+    resolvidosNivel = 0;
     botaoIniciar.disabled = true;
     atualizarPlacar();
 
@@ -215,7 +233,10 @@ function pararJogo() {
 function terminarJogo() {
     salvarPartida();
     pararJogo();
-    alert("Fim de jogo! NÃ­vel: " + nivel + " | Pontos: " + pontosTotal);
+      if (confirm("Fim de jogo! Nível: " + nivel + " | Pontos: " + pontosTotal +
+       "\n\nDeseja iniciar uma nova partida?")) {
+       botaoIniciar.click();
+   }
 }
 
 function desistirDoJogo() {
@@ -235,3 +256,4 @@ botaoIniciar.addEventListener("click", function () {
 botaoDesistir.addEventListener("click", desistirDoJogo);
 
 mostrarDiario();
+numeros[4].innerHTML = minimoDoNivel() + "%";

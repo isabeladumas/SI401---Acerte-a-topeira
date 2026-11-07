@@ -96,7 +96,7 @@ body {
 }
 
 
-/* CartÃ£o */
+/* Cartão */
 
 .cartao {
     max-width: 1080px;
@@ -126,7 +126,7 @@ body {
 }
 
 
-/* FormulÃ¡rio */
+/* Formulário */
 
 .formulario {
     padding: 0 20px;
@@ -162,7 +162,7 @@ body {
 }
 
 
-/* BotÃ£o */
+/* Botão */
 
 .botao,
 .botao-salvar {
@@ -343,14 +343,17 @@ body {
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
+    justify-content: space-between;
 }
 
 .jogo-principal{
-    min-width: 60%;
+    flex: 1;
+    min-width: 0;
 }
 
 .cartao-info-jogador{
     aspect-ratio: 3/1;
+    margin: 0;
     max-width: 120px;
     max-height: 100px;
     padding: 5px 15px 15px 15px;
@@ -376,7 +379,10 @@ body {
 }
 
 .cartao--estreito-jogo {
-    max-width: 20%;
+    flex: 0 0 22%;
+    max-width: 22%;
+    min-width: 0;
+    padding: 20px 30px 40px;
 }
 
 .numero--info-jogo{
@@ -413,7 +419,8 @@ body {
 .numero--info-jogador{
     color: var(--verde-destaque);
     margin-bottom: 30px;
-    font-size: 2rem;
+    font-size: 1.4rem;
+    overflow-wrap: anywhere;
     font-weight: 300;
     text-transform: uppercase;
 }
@@ -446,7 +453,8 @@ body {
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(3, 1fr);
   gap: 12px;
-  max-width: stretch;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .buraco {
@@ -454,16 +462,48 @@ body {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    var(--verde-sombra) 0 60%,     /* dark green center */
-    var(--verde-escuro) 35% 68%,   /* light green ring */
-    var(--verde-destaque) 68% 100%      /* white outer ring */
+    var(--verde-sombra) 0 60%,    
+    var(--verde-escuro) 35% 68%,   
+    var(--verde-destaque) 68% 100%     
   );
   display: grid;
   place-items: center;
 }
 
 .cogu{
-    height: 40px;
+    height: 28px;
+}
+
+.cartao--estreito-jogo > h2.titulo--jogo{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 1.2rem;
+}
+
+
+.cartao--estreito-jogo .tabela{
+    table-layout: fixed;
+}
+
+.cartao--estreito-jogo .tabela th,
+.cartao--estreito-jogo .tabela td{
+    padding: 8px 4px;
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+}
+
+.cartao--estreito-jogo .tabela th:nth-child(1){
+    width: 44%;
+}
+
+.cartao--estreito-jogo .tabela th:nth-child(2){
+    width: 34%;
+}
+
+.cartao--estreito-jogo .tabela th:nth-child(3){
+    width: 22%;
 }
 
 
@@ -567,5 +607,24 @@ body {
     .tabela td {
         padding: 8px 4px;
         font-size: 0.8rem;
+    }
+}
+
+
+/* Jogo em telas pequenas */
+@media (max-width: 800px) {
+    .cartoes-jogo {
+        flex-direction: column;
+    }
+
+    .cartao--estreito-jogo {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .jogo-principal {
+        flex: none;
+        width: 100%;
     }
 }
