@@ -3,7 +3,7 @@ const MINIMO_INICIAL = 50;         // % minima de acerto no nivel 1
 const AUMENTO_MINIMO = 5;          // a % minima sobe isso a cada nivel
 const MINIMO_MAXIMO = 100;         // a % minima nunca passa disso
 const TEMPO_VISIVEL_INICIAL = 1500;      // ms que o zumbi fica visivel
-const REDUCAO_POR_NIVEL = 150;     // quanto ms diminui a cada nível
+const REDUCAO_POR_NIVEL = 150;     // quanto ms diminui a cada nï¿½vel
 const TEMPO_VISIVEL_MINIMO = 400;  // ms nunca fica abaixo disso
 const PAUSA_ENTRE_ZUMBIS = 400;  // ms entre um zumbi e o proximo
 const CHANCE_BOMBA = 0.3;          // 30% de bombas
@@ -178,8 +178,15 @@ function mostrarDiario() {
     // mostra as ultimas 10 partidas, a mais recente primeiro
     for (let i = historico.length - 1; i >= 0 && i >= historico.length - 10; i--) {
         const partida = historico[i];
-        corpoDiario.innerHTML += "<tr><td>" + partida.data + "</td><td>" +
-            partida.modo + "</td><td>" + partida.pontos + "</td></tr>";
+        corpoDiario.innerHTML +=
+        "<tr>" +
+            "<td>" + partida.jogador + "</td>" +
+            "<td>" + partida.linhas + " Ã— " + partida.colunas + "</td>" +
+            "<td>" + partida.modo + "</td>" +
+            "<td>" + partida.pontos + "</td>" +
+            "<td>" + partida.nivel + "</td>" +
+            "<td>" + partida.data + "</td>" +
+        "</tr>";
     }
 }
 
@@ -233,7 +240,7 @@ function pararJogo() {
 function terminarJogo() {
     salvarPartida();
     pararJogo();
-      if (confirm("Fim de jogo! Nível: " + nivel + " | Pontos: " + pontosTotal +
+      if (confirm("Fim de jogo! Nï¿½vel: " + nivel + " | Pontos: " + pontosTotal +
        "\n\nDeseja iniciar uma nova partida?")) {
        botaoIniciar.click();
    }
