@@ -1,0 +1,105 @@
+=====================================================================
+ ZUMBEE - ACERTE A TOUPEIRA
+ SI401 - Programação Web - Parcial 3
+=====================================================================
+
+GRUPO
+  Gabriel Hebert Reis de Oliveira - 178093
+  Guilherme Barbosa de Brito      - 294266
+  Isabela Dumas de Sousa          - 218680
+  Kaio Vinicius da Silva          - 268803
+  Sofia Helena Sato               - 207010
+
+VÍDEO DE APRESENTAÇÃO
+  Link: (inserir link do vídeo aqui)
+
+---------------------------------------------------------------------
+ 1. REQUISITOS
+---------------------------------------------------------------------
+  - Servidor web com PHP 8 ou superior e a extensão mysqli ativa
+  - MySQL ou MariaDB
+  - Navegador atualizado
+
+  O projeto foi desenvolvido e testado com o XAMPP
+  (https://www.apachefriends.org), que já inclui Apache, PHP,
+  MariaDB e phpMyAdmin.
+
+---------------------------------------------------------------------
+ 2. CONFIGURAÇÃO (XAMPP no Windows)
+---------------------------------------------------------------------
+  1) Instale o XAMPP.
+
+  2) Abra o "XAMPP Control Panel" e clique em "Start" nos módulos
+     Apache e MySQL.
+
+  3) Extraia o conteúdo do .ZIP para a pasta htdocs do XAMPP,
+     mantendo a estrutura de diretórios. Exemplo:
+        C:\xampp\htdocs\SI401---Acerte-a-topeira\
+
+  4) Crie o banco de dados e as tabelas acessando UMA VEZ no
+     navegador:
+        http://localhost/SI401---Acerte-a-topeira/criar_tabelas.php
+
+     Deve aparecer a mensagem:
+        "Banco 'zumbee' e tabelas criados com sucesso!"
+
+     O script cria o banco "zumbee" com as tabelas:
+       - usuarios: id, nome, data_nascimento, cpf, telefone, email,
+                   username, senha
+       - partidas: id, usuario_id, linhas, colunas, modo, pontos,
+                   nivel, data_hora
+
+     O script pode ser executado novamente sem apagar dados
+     (usa CREATE ... IF NOT EXISTS).
+
+  5) Acesse o sistema:
+        http://localhost/SI401---Acerte-a-topeira/login.php
+
+  IMPORTANTE: abra as páginas sempre pelo endereço http://localhost/
+  e não clicando diretamente no arquivo, pois os arquivos .php
+  precisam ser executados pelo servidor.
+
+---------------------------------------------------------------------
+ 3. CONFIGURAÇÃO DO BANCO (se não usar o padrão do XAMPP)
+---------------------------------------------------------------------
+  Por padrão o sistema conecta com:
+     servidor: localhost
+     usuário:  root
+     senha:    (vazia)
+     banco:    zumbee
+
+  Se o seu MySQL/MariaDB usar outro usuário ou senha, altere os
+  valores em:
+     - conexao.php        (usado por todas as páginas)
+     - criar_tabelas.php  (linha do "new mysqli")
+
+---------------------------------------------------------------------
+ 4. COMO USAR
+---------------------------------------------------------------------
+  1) Na tela de login, clique em "Ainda não tenho cadastro" e
+     preencha nome completo, data de nascimento, CPF (válido),
+     telefone, e-mail, username e senha (mínimo 6 caracteres).
+     Username e CPF não podem se repetir entre contas.
+
+  2) Faça login com o username e a senha cadastrados.
+
+  3) Na página do jogo, escolha linhas, colunas (de 4 a 64 buracos
+     no total) e a modalidade (Clássica ou Explosiva) e clique em
+     INICIAR. Use DESISTIR para encerrar a partida a qualquer
+     momento; o resultado é salvo no histórico nos dois casos.
+
+  4) Pelo menu superior é possível acessar o Ranking global, editar
+     o Perfil (data de nascimento, CPF e username não podem ser
+     alterados) e Sair (encerra a sessão).
+
+  Páginas internas (jogo, ranking e perfil) só podem ser acessadas
+  por usuários logados; caso contrário, o sistema redireciona para
+  a tela de login.
+
+---------------------------------------------------------------------
+ 5. TECNOLOGIAS
+---------------------------------------------------------------------
+  HTML5, CSS3 (folhas de estilo próprias, sem templates),
+  JavaScript puro, PHP puro (sem frameworks) com sessões,
+  MySQL/MariaDB via mysqli com prepared statements.
+  Senhas armazenadas com password_hash().

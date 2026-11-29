@@ -14,6 +14,7 @@ Projeto final desenvolvido para a disciplina **SI401 - Programação Web**. Trat
 - [Sobre o Projeto](#-sobre-o-projeto)
 - [Funcionalidades](#-funcionalidades)
 - [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [Estrutura do Projeto](#-estrutura-do-projeto)
 - [Membros do Grupo](#-membros-do-grupo)
 
 ---
