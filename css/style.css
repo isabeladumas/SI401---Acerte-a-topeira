@@ -96,7 +96,7 @@ body {
 }
 
 
-/* Cartão */
+/* Cartï¿½o */
 
 .cartao {
     max-width: 1080px;
@@ -126,7 +126,7 @@ body {
 }
 
 
-/* Formulário */
+/* Formulï¿½rio */
 
 .formulario {
     padding: 0 20px;
@@ -162,7 +162,7 @@ body {
 }
 
 
-/* Botão */
+/* Botï¿½o */
 
 .botao,
 .botao-salvar {
@@ -495,15 +495,27 @@ body {
 }
 
 .cartao--estreito-jogo .tabela th:nth-child(1){
-    width: 44%;
+    width: 16%;
 }
 
 .cartao--estreito-jogo .tabela th:nth-child(2){
-    width: 34%;
+    width: 17%;
 }
 
 .cartao--estreito-jogo .tabela th:nth-child(3){
-    width: 22%;
+    width: 17%;
+}
+
+.cartao--estreito-jogo .tabela th:nth-child(4){
+    width: 15%;
+}
+
+.cartao--estreito-jogo .tabela th:nth-child(5){
+    width: 15%;
+}
+
+.cartao--estreito-jogo .tabela th:nth-child(6){
+    width: 20%;
 }
 
 
