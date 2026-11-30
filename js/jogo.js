@@ -13,9 +13,6 @@ const BOMBA = "\u{1F4A3}";
 
 const URL_SALVAR_PARTIDA = "php/salvar_partida.php";
 
-const CHAVE_HISTORICO = "zumbee_historico"; // salvo em localStorage (Mudar quando com PHP)
-const CHAVE_USUARIO = "zumbee_usuario";
-
 //Elementos da pagina
 const botaoIniciar = document.querySelector(".botao");
 const botaoDesistir = document.querySelector(".botao-desistir");
