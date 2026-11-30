@@ -11,10 +11,7 @@ const CHANCE_BOMBA = 0.3;          // 30% de bombas
 const ZUMBI = "\u{1F9DF}";       
 const BOMBA = "\u{1F4A3}";  
 
-const URL_SALVAR_PARTIDA = "salvar_partida.php";
-
-const CHAVE_HISTORICO = "zumbee_historico"; // salvo em localStorage (Mudar quando com PHP)
-const CHAVE_USUARIO = "zumbee_usuario";
+const URL_SALVAR_PARTIDA = "php/salvar_partida.php";
 
 //Elementos da pagina
 const botaoIniciar = document.querySelector(".botao");
@@ -158,37 +155,73 @@ function terminarNivel() {
 }
 
 //Diario
-function salvarPartida() {
-    const historico = JSON.parse(localStorage.getItem(CHAVE_HISTORICO)) || [];
-    historico.push({
-        jogador: localStorage.getItem(CHAVE_USUARIO) || "Jogador",
+async function salvarPartida() {
+    const partida = {
         linhas: linhasPartida,
         colunas: colunasPartida,
-        modo: modoExplosivo ? "Explosivo" : "Classico",
+        modo: modoExplosivo ? "Explosivo" : "Clássico",
         pontos: pontosTotal,
         nivel: nivel,
-        data: new Date().toLocaleString("pt-BR")
-    });
-    localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(historico));
-    mostrarDiario();
+        data: new Date().toISOString()
+    };
+
+    try {
+        const resposta = await fetch(URL_SALVAR_PARTIDA, {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=UTF-8" },
+            body: JSON.stringify(partida)
+        });
+        const resultado = await resposta.json();
+        if (!resposta.ok) {
+            throw new Error(resultado.erro || "Falha ao salvar a partida.");
+        }
+        await mostrarDiario();
+    } catch (erro) {
+        console.error("Erro ao salvar a partida:", erro);
+        alert("Não foi possível salvar a partida: " + erro.message);
+    }
 }
 
-function mostrarDiario() {
-    const historico = JSON.parse(localStorage.getItem(CHAVE_HISTORICO)) || [];
-    corpoDiario.innerHTML = "";
+async function mostrarDiario() {
+    try {
+        const resposta = await fetch(URL_SALVAR_PARTIDA, {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+        });
+        if (!resposta.ok) {
+            throw new Error("Erro HTTP " + resposta.status);
+        }
+        const historico = await resposta.json();
+        if (!Array.isArray(historico)) {
+            throw new Error("A resposta do histórico não é uma lista JSON.");
+        }
 
-    // mostra as ultimas 10 partidas, a mais recente primeiro
-    for (let i = historico.length - 1; i >= 0 && i >= historico.length - 10; i--) {
-        const partida = historico[i];
-        corpoDiario.innerHTML +=
-        "<tr>" +
-            "<td>" + partida.jogador + "</td>" +
-            "<td>" + partida.linhas + " × " + partida.colunas + "</td>" +
-            "<td>" + partida.modo + "</td>" +
-            "<td>" + partida.pontos + "</td>" +
-            "<td>" + partida.nivel + "</td>" +
-            "<td>" + partida.data + "</td>" +
-        "</tr>";
+        corpoDiario.replaceChildren();
+        //partidas mais recentes primeiro
+        historico.slice(0, 10).forEach(function (partida) {
+            const linha = document.createElement("tr");
+            const dataHora = new Date(partida.data);
+            const valores = [
+                partida.jogador,
+                partida.linhas + " × " + partida.colunas,
+                partida.modo,
+                partida.pontos,
+                partida.nivel,
+                Number.isNaN(dataHora.getTime())
+                    ? partida.data
+                    : dataHora.toLocaleString("pt-BR")
+            ];
+
+            valores.forEach(function (valor) {
+                const celula = document.createElement("td");
+                celula.textContent = valor ?? "";
+                linha.appendChild(celula);
+            });
+            corpoDiario.appendChild(linha);
+        });
+    } catch (erro) {
+        console.error("Erro ao carregar o diário:", erro);
     }
 }
 
