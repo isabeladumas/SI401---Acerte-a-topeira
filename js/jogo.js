@@ -9,7 +9,9 @@ const PAUSA_ENTRE_ZUMBIS = 400;  // ms entre um zumbi e o proximo
 const CHANCE_BOMBA = 0.3;          // 30% de bombas
 
 const ZUMBI = "\u{1F9DF}";       
-const BOMBA = "\u{1F4A3}";      
+const BOMBA = "\u{1F4A3}";  
+
+const URL_SALVAR_PARTIDA = "salvar_partida.php";
 
 const CHAVE_HISTORICO = "zumbee_historico"; // salvo em localStorage (Mudar quando com PHP)
 const CHAVE_USUARIO = "zumbee_usuario";
