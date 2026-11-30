@@ -6,7 +6,7 @@
     <title>Zumbee - Perfil</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,14 +14,14 @@
     <header class="topo">
         <h1 class="logo">
             Zumbee
-            <img class="icone "src="Imgs/vaso.png" alt="">
+            <img src="Imgs/vaso.png" alt="">
         </h1>
 
         <nav class="menu">
-            <a class="menu-link" href="jogo.html">Jogo <img class="icone" src="/Imgs/bonsai.png" alt=""></a>
-            <a class="menu-link" href="ranking.html">Ranking <img class="icone" src="/Imgs/trofeu.png" alt=""></a>
-            <a class="menu-link" href="editar-infos.html" aria-current="page">Perfil<img class="icone" src="/Imgs/perfil.png" alt=""> </a>
-            <a class="menu-link" href="login.html">Sair <img class="icone" src="/Imgs/sair.png" alt=""> </a>
+            <a class="menu-link" href="jogo.html">Jogo <img src="Imgs/bonsai.png" alt=""></a>
+            <a class="menu-link" href="ranking.html">Ranking <img src="Imgs/trofeu.png" alt=""></a>
+            <a class="menu-link" href="editar-infos.html" aria-current="page">Perfil <img src="Imgs/perfil.png" alt=""></a>
+            <a class="menu-link" href="login.html">Sair <img src="Imgs/sair.png" alt=""></a>
         </nav>
     </header>
 
@@ -29,20 +29,40 @@
         <section class="cartao">
             <h2 class="titulo">Perfil do <span>Jardineiro</span></h2>
 
-            <form class="formulario">
+          
+            <div id="mensagem" role="status" hidden></div>
+
+            <form class="formulario" id="formPerfil">
                 <div class="campo">
                     <label for="nome">Nome completo</label>
-                    <input type="text" id="nome" name="nome" placeholder="Maria" autocomplete="name">
+                    <input type="text" id="nome" name="nome" placeholder="Maria" maxlength="100" autocomplete="name" required>
                 </div>
 
                 <div class="campo">
                     <label for="telefone">Telefone</label>
-                    <input type="tel" id="telefone" name="telefone" placeholder="xx xxxxx-xxxx" autocomplete="tel">
+                    <input type="tel" id="telefone" name="telefone" placeholder="xx xxxxx-xxxx" maxlength="20" autocomplete="tel" required>
                 </div>
 
                 <div class="campo">
                     <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" placeholder="maria@email.com" autocomplete="email">
+                    <input type="email" id="email" name="email" placeholder="maria@email.com" maxlength="100" autocomplete="email" required>
+                </div>
+
+                <p class="dica">Os campos abaixo não podem ser alterados.</p>
+
+                <div class="campo">
+                    <label for="nascimento">Data de nascimento</label>
+                    <input type="date" id="nascimento" readonly>
+                </div>
+
+                <div class="campo">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" readonly>
+                </div>
+
+                <div class="campo">
+                    <label for="usuario">Username</label>
+                    <input type="text" id="usuario" readonly>
                 </div>
 
                 <button type="submit" class="botao-salvar">Salvar Alterações</button>
@@ -50,5 +70,6 @@
         </section>
     </main>
 
+    <script src="js/editar-infos.js"></script>
 </body>
 </html>
