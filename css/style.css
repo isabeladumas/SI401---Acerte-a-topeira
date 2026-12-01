@@ -677,3 +677,11 @@ body {
     font-size: 16px;
     line-height: 1.4;
 }
+/* Ranking: destaca a linha do jogador logado */
+.tabela tbody tr.linha-jogador {
+    background-color: rgba(245, 199, 47, 0.25);
+}
+
+.tabela tbody tr.linha-jogador td {
+    color: var(--amarelo);
+}
